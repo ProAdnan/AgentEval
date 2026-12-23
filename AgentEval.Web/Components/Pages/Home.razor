@@ -1,0 +1,59 @@
+﻿@page "/"
+
+<PageTitle>Dashboard · AgentEval</PageTitle>
+
+<section class="hero fade-up">
+    <p class="eyebrow">@DateTime.Now.ToString("MMMM yyyy")</p>
+    <h1>@Greeting, Adnan 👋</h1>
+    <p class="muted">Here's how your teams are doing this month.</p>
+</section>
+
+<section class="stats">
+    @foreach (var stat in stats)
+    {
+        <div class="stat-card fade-up" style="--accent: @stat.Color">
+            <span class="stat-icon"><i class="@stat.Icon stat-icon"></i></span>
+            <span class="stat-label">@stat.Label</span>
+            <span class="stat-value">@stat.Value</span>
+        </div>
+    }
+</section>
+
+<section class="panel fade-up">
+    <h2>Teams</h2>
+    <div class="teams">
+        @foreach (var team in teams)
+        {
+            <div class="team-chip">@team</div>
+        }
+    </div>
+</section>
+
+<section class="panel ai-panel fade-up">
+    <span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI</span>
+    <h2>Monthly insights</h2>
+    <div class="shimmer"></div>
+    <div class="shimmer short"></div>
+    <p class="muted">AI-written feedback will appear here once evaluations are in.</p>
+</section>
+
+@code {
+    private string Greeting => DateTime.Now.Hour switch
+    {
+        < 12 => "Good morning",
+        < 18 => "Good afternoon",
+        _ => "Good evening"
+    };
+
+    private readonly string[] teams = ["HPCC", "QHCC", "Hayya", "QGCC"];
+
+    private readonly List<StatItem> stats =
+    [
+       new("fa-solid fa-users", "Agents", "—", "#6366f1"),
+new("fa-solid fa-clipboard-check", "Evaluations this month", "—", "#06b6d4"),
+new("fa-solid fa-bullseye", "Avg. quality", "—", "#f59e0b"),
+new("fa-solid fa-trophy", "Hit target", "—", "#10b981"),
+    ];
+
+    private record StatItem(string Icon, string Label, string Value, string Color);
+}

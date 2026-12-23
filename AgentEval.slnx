@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="AgentEval.Api/AgentEval.Api.csproj" />
+  <Project Path="AgentEval.Web/AgentEval.Web.csproj" Id="5314ad9d-ddf2-4e33-b99a-f8944e8479be" />
 </Solution>

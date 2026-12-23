@@ -1,0 +1,38 @@
+﻿@inherits LayoutComponentBase
+
+
+<div class="shell @(isDark ? "dark" : "light")">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span>AgentEval</span>
+        </div>
+
+        <nav class="nav">
+            <NavLink href="" Match="NavLinkMatch.All"><i class="fa-solid fa-chart-line fa-fw"></i> Dashboard</NavLink>
+            <NavLink href="agents"><i class="fa-solid fa-users fa-fw"></i> Agents</NavLink>
+            <NavLink href="evaluations"><i class="fa-solid fa-clipboard-check fa-fw"></i> Evaluations</NavLink>
+        </nav>
+
+        <button class="theme-toggle" @onclick="ToggleTheme">
+            <i class="fa-solid @(isDark ? "fa-sun" : "fa-moon")"></i>
+            @(isDark ? "Light mode" : "Dark mode")
+        </button>
+    </aside>
+
+    <main class="content">
+        @Body
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private bool isDark = true;
+
+    private void ToggleTheme() => isDark = !isDark;
+}
